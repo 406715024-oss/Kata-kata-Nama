@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TATA BAHASA MELAYU — KATA NAMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#173F52;
+    --indigo-deep:#0F2C3A;
+    --hibiscus:#D6304A;
+    --hibiscus-deep:#B21F38;
+    --gold:#F2A93C;
+    --gold-soft:#FBD98A;
+    --leaf:#3A8451;
+    --leaf-soft:#DDEFE1;
+    --cream:#FFF8EC;
+    --paper:#FFFDF7;
+    --ink:#26333B;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--indigo-deep);
+    color:var(--ink);
+    font-family:'Sarabun',sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  h1,h2,h3{font-family:'Kanit',sans-serif;color:var(--indigo);margin:0;}
+  a{color:inherit;}
+
+  /* ================= DECK SHELL ================= */
+  .deck{
+    position:relative;
+    width:100%;
+    height:100vh;
+  }
+  .page{
+    display:none;
+    position:absolute; inset:0;
+    background:var(--paper);
+    overflow-y:auto;
+    padding:64px 48px 118px;
+  }
+  .page.active{display:block; animation:fadeUp .38s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+  .page-inner{max-width:820px;margin:0 auto;}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Kanit',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.16em;
+    color:var(--hibiscus);text-transform:uppercase;margin-bottom:10px;
+  }
+  .page h2{font-size:26px;font-weight:700;margin-bottom:6px;}
+  .th-h2{font-size:16px;color:#7A6A4E;font-weight:500;margin-bottom:22px;display:block;}
+
+  .lead-my{
+    font-family:'Kanit',sans-serif;font-size:18px;font-weight:500;color:var(--indigo);
+    background:var(--leaf-soft);border-left:5px solid var(--leaf);
+    padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;
+  }
+  .lead-th{color:#4b5a63;font-size:15.5px;margin:6px 0 18px;}
+
+  .chip-grid{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px;}
+  .chip{background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:8px 13px;font-size:14px;display:flex;align-items:center;gap:7px;box-shadow:0 2px 6px rgba(23,63,82,.06);}
+  .chip b{font-family:'Kanit',sans-serif;color:var(--indigo);font-weight:600;}
+  .chip span{color:#8a7a58;}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:14.5px;overflow:hidden;border-radius:14px;box-shadow:0 2px 10px rgba(23,63,82,.08);}
+  thead th{background:var(--indigo);color:#fff;font-family:'Kanit',sans-serif;font-weight:600;text-align:left;padding:10px 14px;font-size:13.5px;}
+  tbody td{padding:9px 14px;border-bottom:1px solid #F0E6D2;background:#fff;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even) td{background:#FFFAF0;}
+  .col-my{font-family:'Kanit',sans-serif;font-weight:600;color:var(--hibiscus-deep);}
+
+  .toc-list{list-style:none;margin:0;padding:0;counter-reset:toc;}
+  .toc-list li{counter-increment:toc;display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px dashed #E4D6B4;cursor:pointer;}
+  .toc-list li::before{content:counter(toc,decimal-leading-zero);font-family:'Kanit',sans-serif;font-weight:700;color:var(--gold);font-size:13px;width:28px;flex:none;}
+  .toc-list li:hover span.tt{color:var(--hibiscus);}
+  .toc-list span.tt{font-family:'Kanit',sans-serif;font-weight:500;color:var(--indigo);font-size:15px;flex:1;}
+  .toc-page{color:#a99568;font-size:13px;}
+
+  .ayat-card{background:#fff;border-radius:14px;padding:15px 20px;margin:11px 0;border:1px solid #F0E6D2;box-shadow:0 2px 8px rgba(23,63,82,.05);}
+  .ayat-my{font-family:'Kanit',sans-serif;font-size:17px;color:var(--indigo);margin-bottom:8px;font-weight:500;}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border-radius:999px;margin-right:7px;margin-top:3px;font-weight:600;}
+  .tag.khas{background:#FDE3E8;color:var(--hibiscus-deep);}
+  .tag.am{background:var(--leaf-soft);color:#276340;}
+
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+  .summary-card{background:#fff;border-radius:14px;padding:17px;border:1px solid #F0E6D2;box-shadow:0 2px 8px rgba(23,63,82,.05);}
+  .summary-card h4{font-family:'Kanit',sans-serif;color:var(--hibiscus-deep);margin:0 0 7px;font-size:15px;}
+  .summary-card p{margin:0;font-size:14px;color:#5a5346;}
+
+  /* dark pages (exercises / answer key) */
+  .page.dark{background:linear-gradient(180deg,#0F2C3A,#173F52);color:#fff;}
+  .page.dark .kicker{color:var(--gold-soft);}
+  .page.dark h2{color:#fff;}
+  .page.dark .th-h2{color:#CDE0E8;}
+  .instructions{background:rgba(255,255,255,.08);border:1px dashed rgba(251,217,138,.5);border-radius:12px;padding:13px 16px;font-size:14px;margin-bottom:18px;color:var(--gold-soft);}
+
+  .sent-card{background:rgba(255,255,255,.06);border-radius:14px;padding:16px 18px;margin-bottom:12px;}
+  .sent-num{font-family:'Kanit',sans-serif;color:var(--gold-soft);font-size:12px;font-weight:600;letter-spacing:.07em;margin-bottom:7px;text-transform:uppercase;}
+  .word{display:inline-block;font-family:'Kanit',sans-serif;font-size:16.5px;font-weight:500;padding:5px 9px;margin:3px 4px 3px 0;border-radius:8px;cursor:pointer;border:1.5px solid transparent;background:rgba(255,255,255,.08);transition:.15s;}
+  .word:hover{background:rgba(255,255,255,.18);}
+  .word.picked{background:var(--gold);color:var(--indigo-deep);border-color:var(--gold-soft);}
+  .word.correct{background:var(--leaf);color:#fff;border-color:#bfe6c9;}
+  .word.wrong{background:var(--hibiscus);color:#fff;border-color:#f6b9c2;}
+  .word.missed{background:transparent;color:var(--gold-soft);border-color:var(--gold-soft);}
+
+  .btn{font-family:'Kanit',sans-serif;font-weight:600;font-size:14px;border:none;border-radius:11px;padding:11px 22px;cursor:pointer;background:var(--hibiscus);color:#fff;box-shadow:0 6px 16px rgba(214,48,74,.35);transition:transform .12s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn.secondary{background:transparent;border:1.5px solid var(--gold-soft);color:var(--gold-soft);box-shadow:none;}
+  .btn.small{padding:8px 16px;font-size:13px;}
+
+  .feedback-banner{margin-top:16px;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:500;display:none;}
+  .feedback-banner.show{display:block;}
+  .feedback-banner.good{background:rgba(58,132,81,.25);border:1px solid var(--leaf);color:#bdeccb;}
+  .feedback-banner.mid{background:rgba(242,169,60,.2);border:1px solid var(--gold);color:var(--gold-soft);}
+  .feedback-banner.bad{background:rgba(214,48,74,.22);border:1px solid var(--hibiscus);color:#ffd0d8;}
+
+  .classify-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;}
+  .classify-card{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;}
+  .classify-word{font-family:'Kanit',sans-serif;font-size:18px;font-weight:600;margin-bottom:9px;}
+  .classify-btns{display:flex;gap:8px;}
+  .cbtn{flex:1;padding:8px 0;border-radius:9px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-family:'Kanit',sans-serif;font-weight:600;font-size:13px;cursor:pointer;}
+  .classify-card.answered .cbtn{cursor:default;pointer-events:none;opacity:.55;}
+  .classify-card.answered .cbtn.selected.right{opacity:1;background:var(--leaf);border-color:var(--leaf);}
+  .classify-card.answered .cbtn.selected.wrong{opacity:1;background:var(--hibiscus);border-color:var(--hibiscus);}
+  .classify-note{font-size:12px;margin-top:7px;min-height:15px;color:var(--gold-soft);}
+  .score-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:999px;padding:8px 18px;font-family:'Kanit',sans-serif;font-weight:600;font-size:13.5px;margin-top:16px;}
+
+  .bonus-box{background:#fff;border:1px solid #F0E6D2;border-radius:16px;padding:20px 22px;margin:14px 0;box-shadow:0 2px 8px rgba(23,63,82,.05);}
+  .match-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed #EEE0BE;flex-wrap:wrap;}
+  .match-row:last-child{border-bottom:none;}
+  .match-my{font-family:'Kanit',sans-serif;font-weight:600;color:var(--indigo);min-width:100px;}
+  select.match-select{font-family:'Sarabun',sans-serif;border:1.5px solid #E4D6B4;border-radius:8px;padding:6px 9px;font-size:14px;background:#FFFAF0;}
+  .write-item{margin:14px 0;}
+  .write-item .prompt-word{font-family:'Kanit',sans-serif;font-weight:700;color:var(--hibiscus-deep);}
+  textarea.free-ans{width:100%;min-height:46px;border:1.5px solid #E4D6B4;border-radius:10px;padding:9px 11px;font-family:'Sarabun',sans-serif;font-size:14.5px;resize:vertical;background:#FFFAF0;}
+  .sample-toggle{background:none;border:none;color:var(--hibiscus);font-size:13px;cursor:pointer;font-weight:600;margin-top:5px;padding:0;}
+  .sample-ans{display:none;margin-top:7px;background:var(--leaf-soft);border-radius:8px;padding:8px 11px;font-size:13.5px;color:#276340;}
+  .sample-ans.show{display:block;}
+
+  .key-block{background:rgba(255,255,255,.06);border-radius:14px;padding:18px 20px;margin-bottom:14px;}
+  .key-block h4{font-family:'Kanit',sans-serif;color:var(--gold-soft);font-size:14.5px;margin:0 0 9px;}
+  .key-block p, .key-block li{font-size:14px;color:#DCE7EB;margin:4px 0;}
+  .key-block ol{margin:0;padding-left:20px;}
+
+  /* ================= COVER ================= */
+  .page.cover-page{
+    padding:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(242,169,60,.35), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(214,48,74,.30), transparent 45%),
+      linear-gradient(180deg, var(--indigo-deep), var(--indigo) 55%, #1c5468);
+  }
+  .cover-inner{
+    min-height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:56px 32px 130px;color:var(--cream);position:relative;
+  }
+  .cover-frame{
+    border:2px solid rgba(251,217,138,.55);border-radius:26px;padding:44px 38px;max-width:580px;
+    background:rgba(15,44,58,.25);
+  }
+  .eyebrow{letter-spacing:.26em;font-size:12px;color:var(--gold-soft);font-weight:600;margin-bottom:16px;text-transform:uppercase;}
+  .cover-frame h1{color:#fff;font-size:clamp(30px,5.4vw,46px);font-weight:800;line-height:1.15;}
+  .cover-frame h1 span{color:var(--gold-soft);}
+  .th-subtitle{margin-top:12px;font-size:17.5px;color:var(--cream);opacity:.92;}
+  .grade-badge{display:inline-block;margin-top:22px;padding:8px 20px;border-radius:999px;background:var(--hibiscus);color:#fff;font-weight:600;font-size:13.5px;box-shadow:0 6px 18px rgba(214,48,74,.4);}
+  .flower-row{display:flex;gap:12px;justify-content:center;margin:22px 0 6px;}
+  .cover-fields{margin-top:28px;text-align:left;font-size:14.5px;color:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;}
+  .cover-fields h4{margin:0 0 8px;font-family:'Kanit',sans-serif;color:var(--gold-soft);font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
+  .fill-line{border-bottom:1px dotted rgba(255,248,236,.55);padding:6px 2px;min-height:12px;}
+
+  /* ================= NAV BAR ================= */
+  #deckNav{
+    position:fixed; left:0; right:0; bottom:0; z-index:999;
+    background:rgba(15,44,58,.96);
+    backdrop-filter:blur(6px);
+    border-top:1.5px solid rgba(242,169,60,.4);
+    padding:12px 20px;
+    display:flex; align-items:center; gap:14px;
+  }
+  #deckNav button.navbtn{
+    font-family:'Kanit',sans-serif;font-weight:600;font-size:13.5px;border:none;border-radius:999px;
+    padding:10px 18px;cursor:pointer;display:flex;align-items:center;gap:6px;flex:none;transition:transform .12s ease, opacity .12s ease;
+  }
+  #deckNav button.navbtn:hover{transform:translateY(-1px);}
+  #deckNav button.navbtn:disabled{opacity:.3;cursor:default;transform:none;}
+  #navPrevBtn{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;}
+  #navNextBtn{background:var(--hibiscus);color:#fff;box-shadow:0 6px 14px rgba(214,48,74,.4);}
+  #navTitle{
+    font-family:'Kanit',sans-serif;color:var(--gold-soft);font-size:13px;font-weight:600;
+    flex:none; min-width:150px; text-align:center;
+  }
+  #pageDots{flex:1;display:flex;gap:6px;overflow-x:auto;padding:2px 4px;justify-content:center;}
+  #pageDots button{
+    flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);
+    background:transparent;cursor:pointer;padding:0;transition:.15s;
+  }
+  #pageDots button.on{background:var(--gold);border-color:var(--gold);width:26px;border-radius:6px;}
+  #navProgress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--hibiscus));z-index:1000;width:0%;transition:width .25s ease;}
+
+  @media(max-width:760px){
+    .page{padding:52px 22px 120px;}
+    .cover-fields{grid-template-columns:1fr;}
+    .cover-frame{padding:30px 20px;}
+    #navTitle{display:none;}
+    #pageDots{display:none;}
+    #deckNav{justify-content:space-between;}
+  }
+</style>
+</head>
+<body>
+
+<div id="navProgress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1: COVER -->
+  <section class="page cover-page active" data-title="หน้าปก">
+    <div class="cover-inner">
+      <div class="flower-row" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24"><g fill="#F2A93C"><circle cx="12" cy="7" r="4.6"/><circle cx="12" cy="17" r="4.6"/><circle cx="7" cy="12" r="4.6"/><circle cx="17" cy="12" r="4.6"/></g><circle cx="12" cy="12" r="3" fill="#D6304A"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24"><g fill="#D6304A"><circle cx="12" cy="7" r="4.6"/><circle cx="12" cy="17" r="4.6"/><circle cx="7" cy="12" r="4.6"/><circle cx="17" cy="12" r="4.6"/></g><circle cx="12" cy="12" r="3" fill="#F2A93C"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24"><g fill="#F2A93C"><circle cx="12" cy="7" r="4.6"/><circle cx="12" cy="17" r="4.6"/><circle cx="7" cy="12" r="4.6"/><circle cx="17" cy="12" r="4.6"/></g><circle cx="12" cy="12" r="3" fill="#D6304A"/></svg>
+      </div>
+      <div class="cover-frame">
+        <div class="eyebrow">Tata Bahasa Melayu &nbsp;•&nbsp; ไวยากรณ์ภาษามลายู</div>
+        <h1>KATA <span>NAMA</span></h1>
+        <div class="th-subtitle">เรื่อง “คำนาม” — หน่วยการเรียนรู้ภาษามลายู</div>
+        <div class="grade-badge">สำหรับนักเรียนชั้นประถมศึกษาปีที่ 3</div>
+        <div class="cover-fields">
+          <div><h4>จัดทำโดย</h4>
+            <div class="fill-line">ชื่อ …………………………………………</div>
+            <div class="fill-line">ชั้น ………………… เลขที่ …………………</div>
+          </div>
+          <div><h4>เสนอ</h4>
+            <div class="fill-line">ครู …………………………………………</div>
+            <div class="fill-line">โรงเรียน …………………………………</div>
+            <div class="fill-line">ปีการศึกษา ………………………………</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: TOC -->
+  <section class="page" data-title="สารบัญ">
+    <div class="page-inner">
+      <span class="kicker">📖 Isi Kandungan</span>
+      <h2>สารบัญ</h2>
+      <span class="th-h2">แตะหัวข้อเพื่อไปยังหน้านั้นได้ทันที</span>
+      <ul class="toc-list">
+        <li data-goto="3"><span class="tt">Pengenalan &amp; Maksud Kata Nama</span><span class="toc-page">หน้า 3</span></li>
+        <li data-goto="4"><span class="tt">Kata Nama Am</span><span class="toc-page">หน้า 4</span></li>
+        <li data-goto="5"><span class="tt">Contoh Ayat — Kata Nama Am</span><span class="toc-page">หน้า 5</span></li>
+        <li data-goto="6"><span class="tt">Kata Nama Khas</span><span class="toc-page">หน้า 6</span></li>
+        <li data-goto="7"><span class="tt">Perbezaan Am &amp; Khas</span><span class="toc-page">หน้า 7</span></li>
+        <li data-goto="8"><span class="tt">Contoh Kata Nama dalam Ayat</span><span class="toc-page">หน้า 8</span></li>
+        <li data-goto="9"><span class="tt">แบบฝึกหัด ตอนที่ 1</span><span class="toc-page">หน้า 9</span></li>
+        <li data-goto="10"><span class="tt">แบบฝึกหัด ตอนที่ 2</span><span class="toc-page">หน้า 10</span></li>
+        <li data-goto="11"><span class="tt">กิจกรรมเสริม — จับคู่</span><span class="toc-page">หน้า 11</span></li>
+        <li data-goto="12"><span class="tt">กิจกรรมเสริม — แต่งประโยค</span><span class="toc-page">หน้า 12</span></li>
+        <li data-goto="13"><span class="tt">Kesimpulan</span><span class="toc-page">หน้า 13</span></li>
+        <li data-goto="14"><span class="tt">เฉลยแบบฝึกหัด</span><span class="toc-page">หน้า 14</span></li>
+        <li data-goto="15"><span class="tt">Rujukan</span><span class="toc-page">หน้า 15</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3: PENGENALAN -->
+  <section class="page" data-title="บทนำ">
+    <div class="page-inner">
+      <span class="kicker">🌺 Bahagian 1</span>
+      <h2>Pengenalan &amp; Maksud Kata Nama</h2>
+      <span class="th-h2">ความรู้เบื้องต้นเรื่องคำนาม</span>
+      <p class="lead-my">Kata Nama ialah perkataan yang digunakan untuk menamakan orang, haiwan, tempat dan benda.</p>
+      <p class="lead-th">Kata Nama คือ คำที่ใช้เรียกชื่อ <b>คน สัตว์ สถานที่ และสิ่งของ</b> — เป็นหมวดคำที่นักเรียนจะพบบ่อยที่สุดเวลาแต่งประโยคภาษามลายู</p>
+      <div class="chip-grid">
+        <div class="chip"><b>orang</b><span>คน</span></div>
+        <div class="chip"><b>guru</b><span>ครู</span></div>
+        <div class="chip"><b>murid</b><span>นักเรียน</span></div>
+        <div class="chip"><b>kucing</b><span>แมว</span></div>
+        <div class="chip"><b>rumah</b><span>บ้าน</span></div>
+        <div class="chip"><b>sekolah</b><span>โรงเรียน</span></div>
+        <div class="chip"><b>buku</b><span>หนังสือ</span></div>
+        <div class="chip"><b>meja</b><span>โต๊ะ</span></div>
+      </div>
+      <p class="lead-th" style="margin-top:16px;">ตามหลักของ Dewan Bahasa dan Pustaka (DBP) คำว่า <i>kata nama</i> ใช้เรียกบุคคล สัตว์ สถานที่ สิ่งของ หรือแนวคิดต่าง ๆ (อ้างอิง PRPM)</p>
+      <div class="lead-my" style="background:var(--gold-soft);border-left-color:var(--gold);color:var(--indigo-deep);">
+        🌟 สำหรับระดับประถมศึกษา เราจะเรียนรู้ Kata Nama ที่สำคัญ 2 ประเภท คือ <b>Kata Nama Am</b> และ <b>Kata Nama Khas</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4: KATA NAMA AM -->
+  <section class="page" data-title="Kata Nama Am">
+    <div class="page-inner">
+      <span class="kicker">🍃 Bahagian 2</span>
+      <h2>Kata Nama Am</h2>
+      <span class="th-h2">คำนามทั่วไป (คำนามสามัญ)</span>
+      <p class="lead-my">Kata Nama Am ialah perkataan yang digunakan untuk menamakan orang, haiwan, tempat atau benda secara umum.</p>
+      <p class="lead-th">คำนามทั่วไป คือ คำที่ใช้เรียกคน สัตว์ สถานที่ หรือสิ่งของ<b>โดยทั่วไป</b> ไม่เจาะจงว่าเป็นใครหรือที่ใด</p>
+      <table>
+        <thead><tr><th>Kata Nama Am</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td class="col-my">guru</td><td>ครู</td></tr>
+          <tr><td class="col-my">murid</td><td>นักเรียน</td></tr>
+          <tr><td class="col-my">kucing</td><td>แมว</td></tr>
+          <tr><td class="col-my">rumah</td><td>บ้าน</td></tr>
+          <tr><td class="col-my">sekolah</td><td>โรงเรียน</td></tr>
+          <tr><td class="col-my">buku</td><td>หนังสือ</td></tr>
+        </tbody>
+      </table>
+      <div class="lead-my" style="background:#FDE9DA;border-left-color:var(--gold);">
+        ✏️ ข้อสังเกต: Kata Nama Am โดยทั่วไปเขียนด้วย <u>ตัวอักษรเล็ก</u> เช่น guru, sekolah, buku
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: CONTOH AYAT AM -->
+  <section class="page" data-title="ตัวอย่าง Am">
+    <div class="page-inner">
+      <span class="kicker">🍃 Bahagian 2 (สานต่อ)</span>
+      <h2>Contoh Ayat — Kata Nama Am</h2>
+      <span class="th-h2">ตัวอย่างประโยคที่ใช้คำนามทั่วไป</span>
+      <div class="ayat-card"><div class="ayat-my">1. Guru mengajar murid.</div><div class="lead-th" style="margin:0;">ครูกำลังสอนนักเรียน</div></div>
+      <div class="ayat-card"><div class="ayat-my">2. Kucing itu tidur.</div><div class="lead-th" style="margin:0;">แมวตัวนั้นกำลังนอน</div></div>
+      <div class="ayat-card"><div class="ayat-my">3. Ali membaca buku.</div><div class="lead-th" style="margin:0;">อาลีกำลังอ่านหนังสือ</div></div>
+    </div>
+  </section>
+
+  <!-- 6: KATA NAMA KHAS -->
+  <section class="page" data-title="Kata Nama Khas">
+    <div class="page-inner">
+      <span class="kicker">🌺 Bahagian 3</span>
+      <h2>Kata Nama Khas</h2>
+      <span class="th-h2">คำนามเฉพาะ</span>
+      <p class="lead-my">Kata Nama Khas ialah perkataan yang digunakan untuk menamakan orang, tempat, haiwan atau benda yang khusus.</p>
+      <p class="lead-th">คำนามเฉพาะ คือ คำที่ใช้เรียกชื่อเฉพาะของคน สถานที่ สัตว์ หรือสิ่งของ — <b>Kata Nama Khas ต้องเขียนด้วยอักษรตัวใหญ่ที่ต้นคำเสมอ</b></p>
+      <table>
+        <thead><tr><th>Kata Nama Khas</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td class="col-my">Ahmad</td><td>ชื่อคน</td></tr>
+          <tr><td class="col-my">Siti</td><td>ชื่อคน</td></tr>
+          <tr><td class="col-my">Ali</td><td>ชื่อคน</td></tr>
+          <tr><td class="col-my">Malaysia</td><td>ประเทศมาเลเซีย</td></tr>
+          <tr><td class="col-my">Thailand</td><td>ประเทศไทย</td></tr>
+          <tr><td class="col-my">Kuala Lumpur</td><td>กรุงกัวลาลัมเปอร์</td></tr>
+          <tr><td class="col-my">Fatoni</td><td>ชื่อสถานที่ / สถาบัน</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7: PERBEZAAN -->
+  <section class="page" data-title="เปรียบเทียบ">
+    <div class="page-inner">
+      <span class="kicker">⚖️ Bahagian 4</span>
+      <h2>Perbezaan Kata Nama Am &amp; Khas</h2>
+      <span class="th-h2">เปรียบเทียบคำนามทั่วไปกับคำนามเฉพาะ</span>
+      <table>
+        <thead><tr><th>Kata Nama Am</th><th>Kata Nama Khas</th></tr></thead>
+        <tbody>
+          <tr><td>guru</td><td class="col-my">Cikgu Ahmad</td></tr>
+          <tr><td>murid</td><td class="col-my">Ali</td></tr>
+          <tr><td>negara</td><td class="col-my">Malaysia</td></tr>
+          <tr><td>bandar</td><td class="col-my">Kuala Lumpur</td></tr>
+          <tr><td>sekolah</td><td class="col-my">Sekolah Kebangsaan Maju</td></tr>
+          <tr><td>kucing</td><td class="col-my">Si Belang</td></tr>
+          <tr><td>sungai</td><td class="col-my">Sungai Kelantan</td></tr>
+        </tbody>
+      </table>
+      <div class="summary-grid">
+        <div class="summary-card"><h4>จำง่าย ๆ 🍃</h4><p><b>Kata Nama Am</b> = ชื่อทั่วไป<br>เช่น guru, sekolah, kucing</p></div>
+        <div class="summary-card"><h4>จำง่าย ๆ 🌺</h4><p><b>Kata Nama Khas</b> = ชื่อเฉพาะ<br>เช่น Ahmad, Malaysia, Kuala Lumpur</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8: CONTOH DALAM AYAT -->
+  <section class="page" data-title="ตัวอย่างประโยค">
+    <div class="page-inner">
+      <span class="kicker">✍️ Bahagian 5</span>
+      <h2>Contoh Kata Nama dalam Ayat</h2>
+      <span class="th-h2">ตัวอย่างคำนามในประโยค</span>
+      <div class="ayat-card"><div class="ayat-my">Ayat 1 — Ali membaca buku.</div><span class="tag khas">Ali = Kata Nama Khas</span><span class="tag am">buku = Kata Nama Am</span></div>
+      <div class="ayat-card"><div class="ayat-my">Ayat 2 — Siti mempunyai kucing.</div><span class="tag khas">Siti = Kata Nama Khas</span><span class="tag am">kucing = Kata Nama Am</span></div>
+      <div class="ayat-card"><div class="ayat-my">Ayat 3 — Guru masuk ke kelas.</div><span class="tag am">guru = Kata Nama Am</span><span class="tag am">kelas = Kata Nama Am</span></div>
+      <div class="ayat-card"><div class="ayat-my">Ayat 4 — Ahmad tinggal di Thailand.</div><span class="tag khas">Ahmad = Kata Nama Khas</span><span class="tag khas">Thailand = Kata Nama Khas</span></div>
+      <div class="ayat-card"><div class="ayat-my">Am: Saya pergi ke sekolah.</div><div class="lead-th" style="margin:0 0 8px;">ฉันไปโรงเรียน</div><div class="ayat-my">Khas: Saya pergi ke Sekolah Kebangsaan Maju.</div><div class="lead-th" style="margin:0;">ฉันไปโรงเรียนเซอโกละห์เกอบังซาอันมาจู</div></div>
+    </div>
+  </section>
+
+  <!-- 9: EXERCISE PART 1 -->
+  <section class="page dark" data-title="ฝึกหัด ตอน 1">
+    <div class="page-inner">
+      <span class="kicker">🎯 Aktiviti Pembelajaran</span>
+      <h2>แบบฝึกหัด ตอนที่ 1</h2>
+      <span class="th-h2">Kenal Pasti Kata Nama — เกมจับคำนามในประโยค</span>
+      <div class="instructions">คำชี้แจง: แตะ/คลิกคำในแต่ละประโยคที่นักเรียนคิดว่าเป็น <b>Kata Nama</b> แล้วกด “ตรวจคำตอบ” เพื่อดูผลทันที</div>
+      <div id="sentences"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <button class="btn" onclick="checkPart1()">ตรวจคำตอบ ✓</button>
+        <button class="btn secondary" onclick="resetPart1()">เริ่มใหม่ ↺</button>
+      </div>
+      <div id="fb1" class="feedback-banner"></div>
+    </div>
+  </section>
+
+  <!-- 10: EXERCISE PART 2 -->
+  <section class="page dark" data-title="ฝึกหัด ตอน 2">
+    <div class="page-inner">
+      <span class="kicker">🎯 Aktiviti Pembelajaran</span>
+      <h2>แบบฝึกหัด ตอนที่ 2</h2>
+      <span class="th-h2">Kata Nama Am atau Kata Nama Khas?</span>
+      <div class="instructions">คำชี้แจง: เลือกว่าคำแต่ละคำเป็น <b>Am (ทั่วไป)</b> หรือ <b>Khas (เฉพาะ)</b> — ระบบจะบอกผลทันทีที่นักเรียนเลือก</div>
+      <div class="classify-grid" id="classifyGrid"></div>
+      <div class="score-pill" id="scorePill">คะแนน: 0 / 8</div>
+    </div>
+  </section>
+
+  <!-- 11: BONUS MATCHING -->
+  <section class="page" data-title="จับคู่">
+    <div class="page-inner">
+      <span class="kicker">🎁 กิจกรรมเสริม</span>
+      <h2>Aktiviti 3: Padankan</h2>
+      <span class="th-h2">จับคู่คำศัพท์กับความหมาย</span>
+      <div class="bonus-box">
+        <div id="matchRows"></div>
+        <button class="btn small" style="margin-top:14px;" onclick="checkMatch()">ตรวจคำตอบ ✓</button>
+        <div id="fbMatch" class="feedback-banner" style="color:var(--ink);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12: BONUS BINA AYAT -->
+  <section class="page" data-title="แต่งประโยค">
+    <div class="page-inner">
+      <span class="kicker">🎁 กิจกรรมเสริม</span>
+      <h2>Aktiviti 4: Bina Ayat</h2>
+      <span class="th-h2">ฝึกแต่งประโยคง่าย ๆ จากคำที่กำหนด</span>
+      <div class="bonus-box">
+        <div class="write-item">
+          <p>1. <span class="prompt-word">Ali</span></p>
+          <textarea class="free-ans" placeholder="เขียนประโยคของนักเรียนที่นี่..."></textarea>
+          <button class="sample-toggle" onclick="toggleSample(this)">ดูตัวอย่างคำตอบ</button>
+          <div class="sample-ans">ตัวอย่าง: <i>Ali bermain bola di padang.</i> (อาลีเล่นบอลที่สนาม)</div>
+        </div>
+        <div class="write-item">
+          <p>2. <span class="prompt-word">guru</span></p>
+          <textarea class="free-ans" placeholder="เขียนประโยคของนักเรียนที่นี่..."></textarea>
+          <button class="sample-toggle" onclick="toggleSample(this)">ดูตัวอย่างคำตอบ</button>
+          <div class="sample-ans">ตัวอย่าง: <i>Guru saya sangat baik.</i> (ครูของฉันใจดีมาก)</div>
+        </div>
+        <div class="write-item">
+          <p>3. <span class="prompt-word">kucing</span></p>
+          <textarea class="free-ans" placeholder="เขียนประโยคของนักเรียนที่นี่..."></textarea>
+          <button class="sample-toggle" onclick="toggleSample(this)">ดูตัวอย่างคำตอบ</button>
+          <div class="sample-ans">ตัวอย่าง: <i>Kucing saya berwarna putih.</i> (แมวของฉันสีขาว)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13: KESIMPULAN -->
+  <section class="page" data-title="สรุป">
+    <div class="page-inner">
+      <span class="kicker">🌟 Kesimpulan</span>
+      <h2>สรุปบทเรียน</h2>
+      <p class="lead-th">Kata Nama คือ คำที่ใช้เรียกคน สัตว์ สถานที่ และสิ่งของ ซึ่งแบ่งเป็น 2 ประเภทหลักที่นักเรียนควรรู้จัก:</p>
+      <div class="summary-grid">
+        <div class="summary-card"><h4>1. Kata Nama Am</h4><p>ใช้เรียกสิ่งต่าง ๆ โดยทั่วไป เช่น guru, murid, kucing, sekolah, buku</p></div>
+        <div class="summary-card"><h4>2. Kata Nama Khas</h4><p>ใช้เรียกชื่อเฉพาะ เช่น Ali, Siti, Malaysia, Thailand, Kuala Lumpur</p></div>
+      </div>
+      <div class="lead-my" style="margin-top:18px;">💡 สิ่งสำคัญที่ต้องจำ: Kata Nama Am = ชื่อทั่วไป | Kata Nama Khas = ชื่อเฉพาะและขึ้นต้นด้วยตัวอักษรใหญ่เสมอ</div>
+    </div>
+  </section>
+
+  <!-- 14: ANSWER KEY -->
+  <section class="page dark" data-title="เฉลย">
+    <div class="page-inner">
+      <span class="kicker">🔑 เฉลย</span>
+      <h2>เฉลยแบบฝึกหัด</h2>
+      <span class="th-h2">คำเฉลยของแบบฝึกหัดตอนที่ 1, 2 และกิจกรรมเสริม</span>
+      <div class="key-block">
+        <h4>ตอนที่ 1 — Kenal Pasti Kata Nama</h4>
+        <ol>
+          <li>Ali membaca buku. → <b>Ali, buku</b></li>
+          <li>Ibu memasak nasi. → <b>Ibu, nasi</b></li>
+          <li>Kucing tidur di rumah. → <b>Kucing, rumah</b></li>
+          <li>Siti pergi ke sekolah. → <b>Siti, sekolah</b></li>
+          <li>Ayah membeli kereta. → <b>Ayah, kereta</b></li>
+        </ol>
+      </div>
+      <div class="key-block">
+        <h4>ตอนที่ 2 — Am หรือ Khas</h4>
+        <p>Ahmad = Khas • guru = Am • Malaysia = Khas • sekolah = Am • Siti = Khas • kucing = Am • Thailand = Khas • buku = Am</p>
+      </div>
+      <div class="key-block">
+        <h4>Aktiviti 3 — Padankan</h4>
+        <p>guru = ครู (B) • kucing = แมว (A) • buku = หนังสือ (D) • rumah = บ้าน (C)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15: RUJUKAN -->
+  <section class="page" data-title="อ้างอิง">
+    <div class="page-inner">
+      <span class="kicker">📚 Rujukan</span>
+      <h2>บรรณานุกรม</h2>
+      <p class="lead-th">Dewan Bahasa dan Pustaka. <i>Pusat Rujukan Persuratan Melayu (PRPM)</i>. Maklumat berkaitan Kata Nama, Kata Nama Am dan Kata Nama Khas.</p>
+      <p class="lead-th">Dewan Bahasa dan Pustaka. <i>Kamus Pelajar Edisi Kedua</i>. Takrif Kata Nama dan Kata Nama Khas.</p>
+      <div class="lead-my" style="margin-top:20px;text-align:center;">🌺 จบบทเรียน — ขอให้สนุกกับการเรียนรู้ภาษามลายู! 🌺</div>
+    </div>
+  </section>
+
+</div>
+
+<div id="deckNav">
+  <button class="navbtn" id="navPrevBtn" onclick="goPage(-1)">◀ ก่อนหน้า</button>
+  <div id="navTitle">1 / 15 — หน้าปก</div>
+  <div id="pageDots"></div>
+  <button class="navbtn" id="navNextBtn" onclick="goPage(1)">ถัดไป ▶</button>
+</div>
+
+<script>
+  // ================= PAGE NAVIGATION =================
+  const pages = Array.from(document.querySelectorAll('.page'));
+  let current = 0;
+  const navTitle = document.getElementById('navTitle');
+  const navPrevBtn = document.getElementById('navPrevBtn');
+  const navNextBtn = document.getElementById('navNextBtn');
+  const navProgress = document.getElementById('navProgress');
+  const dotsWrap = document.getElementById('pageDots');
+
+  pages.forEach((p, i) => {
+    const dot = document.createElement('button');
+    dot.title = p.dataset.title;
+    dot.onclick = () => showPage(i);
+    dotsWrap.appendChild(dot);
+  });
+
+  function showPage(i){
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    pages[current].classList.remove('active');
+    current = i;
+    pages[current].classList.add('active');
+    pages[current].scrollTop = 0;
+    updateNavUI();
+  }
+  function goPage(dir){ showPage(current + dir); }
+
+  function updateNavUI(){
+    navTitle.textContent = (current+1) + ' / ' + pages.length + ' — ' + pages[current].dataset.title;
+    navPrevBtn.disabled = current === 0;
+    navNextBtn.disabled = current === pages.length - 1;
+    navNextBtn.innerHTML = current === pages.length - 1 ? 'จบบทเรียน ✓' : 'ถัดไป ▶';
+    navProgress.style.width = ((current / (pages.length - 1)) * 100) + '%';
+    Array.from(dotsWrap.children).forEach((d, idx) => d.classList.toggle('on', idx === current));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') goPage(1);
+    if (e.key === 'ArrowLeft') goPage(-1);
+  });
+
+  document.querySelectorAll('.toc-list li[data-goto]').forEach(li => {
+    li.addEventListener('click', () => showPage(parseInt(li.dataset.goto, 10) - 1));
+  });
+
+  updateNavUI();
+
+  // ================= EXERCISE PART 1 =================
+  const sentenceData = [
+    {my:"Ali membaca buku.", nouns:["Ali","buku"]},
+    {my:"Ibu memasak nasi.", nouns:["Ibu","nasi"]},
+    {my:"Kucing tidur di rumah.", nouns:["Kucing","rumah"]},
+    {my:"Siti pergi ke sekolah.", nouns:["Siti","sekolah"]},
+    {my:"Ayah membeli kereta.", nouns:["Ayah","kereta"]}
+  ];
+  const sentencesEl = document.getElementById('sentences');
+  sentenceData.forEach((s, si) => {
+    const card = document.createElement('div');
+    card.className = 'sent-card';
+    const label = document.createElement('div');
+    label.className = 'sent-num';
+    label.textContent = 'Ayat ' + (si+1);
+    card.appendChild(label);
+    const words = s.my.replace('.', '').split(' ');
+    words.forEach((w) => {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.textContent = w;
+      span.dataset.sentence = si;
+      span.dataset.word = w.replace(/[.,]/g,'');
+      span.onclick = () => { if (!span.classList.contains('locked')) span.classList.toggle('picked'); };
+      card.appendChild(span);
+    });
+    card.appendChild(document.createTextNode('.'));
+    sentencesEl.appendChild(card);
+  });
+  function checkPart1(){
+    let correctCount = 0, totalNouns = 0, wrongPicks = 0;
+    sentenceData.forEach((s, si) => {
+      const spans = document.querySelectorAll('.word[data-sentence="'+si+'"]');
+      totalNouns += s.nouns.length;
+      spans.forEach(span => {
+        span.classList.add('locked');
+        const isNoun = s.nouns.includes(span.dataset.word);
+        const picked = span.classList.contains('picked');
+        span.classList.remove('correct','wrong','missed');
+        if (isNoun && picked){ span.classList.add('correct'); correctCount++; }
+        else if (!isNoun && picked){ span.classList.add('wrong'); wrongPicks++; }
+        else if (isNoun && !picked){ span.classList.add('missed'); }
+      });
+    });
+    const fb = document.getElementById('fb1');
+    fb.className = 'feedback-banner show';
+    if (correctCount === totalNouns && wrongPicks === 0){
+      fb.classList.add('good');
+      fb.textContent = '🎉 เยี่ยมมาก! นักเรียนหาคำนามได้ถูกต้องครบทุกคำ (' + correctCount + '/' + totalNouns + ')';
+    } else if (correctCount > 0){
+      fb.classList.add('mid');
+      fb.textContent = '👍 ใกล้แล้ว! ถูก ' + correctCount + '/' + totalNouns + ' คำ — คำที่มีกรอบทอง (missed) คือคำนามที่ยังไม่ได้เลือก ลองสังเกตอีกครั้ง';
+    } else {
+      fb.classList.add('bad');
+      fb.textContent = '🌱 ลองใหม่อีกครั้ง! สังเกตคำที่เป็นชื่อคน สัตว์ สถานที่ หรือสิ่งของในประโยค';
+    }
+  }
+  function resetPart1(){
+    document.querySelectorAll('.word').forEach(span=>{ span.classList.remove('picked','correct','wrong','missed','locked'); });
+    document.getElementById('fb1').className = 'feedback-banner';
+  }
+
+  // ================= EXERCISE PART 2 =================
+  const classifyData = [
+    {w:"Ahmad", ans:"khas"}, {w:"guru", ans:"am"}, {w:"Malaysia", ans:"khas"}, {w:"sekolah", ans:"am"},
+    {w:"Siti", ans:"khas"}, {w:"kucing", ans:"am"}, {w:"Thailand", ans:"khas"}, {w:"buku", ans:"am"}
+  ];
+  let score = 0;
+  const grid = document.getElementById('classifyGrid');
+  classifyData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'classify-card';
+    card.id = 'cc-' + idx;
+    card.innerHTML = `
+      <div class="classify-word">${item.w}</div>
+      <div class="classify-btns">
+        <button class="cbtn am-btn" onclick="answerClassify(${idx},'am')">Am</button>
+        <button class="cbtn khas-btn" onclick="answerClassify(${idx},'khas')">Khas</button>
+      </div>
+      <div class="classify-note" id="note-${idx}"></div>`;
+    grid.appendChild(card);
+  });
+  function answerClassify(idx, choice){
+    const item = classifyData[idx];
+    const card = document.getElementById('cc-' + idx);
+    if (card.classList.contains('answered')) return;
+    card.classList.add('answered');
+    const btn = card.querySelector('.' + (choice==='am' ? 'am-btn' : 'khas-btn'));
+    btn.classList.add('selected', choice === item.ans ? 'right' : 'wrong');
+    const note = document.getElementById('note-' + idx);
+    if (choice === item.ans){ note.textContent = '✓ ถูกต้อง!'; score++; }
+    else { note.textContent = '✗ ที่ถูกคือ ' + (item.ans === 'am' ? 'Am' : 'Khas'); }
+    document.getElementById('scorePill').textContent = 'คะแนน: ' + score + ' / ' + classifyData.length;
+  }
+
+  // ================= BONUS: MATCHING =================
+  const matchData = [
+    {my:"guru", correct:"B", options:[["A","แมว"],["B","ครู"],["C","บ้าน"],["D","หนังสือ"]]},
+    {my:"kucing", correct:"A", options:[["A","แมว"],["B","ครู"],["C","บ้าน"],["D","หนังสือ"]]},
+    {my:"buku", correct:"D", options:[["A","แมว"],["B","ครู"],["C","บ้าน"],["D","หนังสือ"]]},
+    {my:"rumah", correct:"C", options:[["A","แมว"],["B","ครู"],["C","บ้าน"],["D","หนังสือ"]]}
+  ];
+  const matchRows = document.getElementById('matchRows');
+  matchData.forEach((row, idx) => {
+    const div = document.createElement('div');
+    div.className = 'match-row';
+    let opts = '<option value="">— เลือกความหมาย —</option>';
+    row.options.forEach(o => { opts += `<option value="${o[0]}">${o[0]}. ${o[1]}</option>`; });
+    div.innerHTML = `<span class="match-my">${row.my}</span><select class="match-select" id="match-${idx}">${opts}</select><span class="classify-note" id="matchnote-${idx}" style="color:#a99568;"></span>`;
+    matchRows.appendChild(div);
+  });
+  function checkMatch(){
+    let correct = 0;
+    matchData.forEach((row, idx) => {
+      const sel = document.getElementById('match-' + idx);
+      const note = document.getElementById('matchnote-' + idx);
+      if (sel.value === row.correct){ note.textContent = '✓ ถูกต้อง'; note.style.color = '#276340'; correct++; }
+      else if (sel.value === '') { note.textContent = 'ยังไม่ได้เลือก'; note.style.color = '#a99568'; }
+      else { note.textContent = '✗ ลองใหม่'; note.style.color = '#D6304A'; }
+    });
+    const fb = document.getElementById('fbMatch');
+    fb.className = 'feedback-banner show ' + (correct === matchData.length ? 'good' : 'mid');
+    fb.style.color = '#26333B';
+    fb.textContent = correct === matchData.length ? '🎉 จับคู่ถูกทั้งหมด!' : `ถูก ${correct}/${matchData.length} คู่ ลองตรวจสอบอีกครั้ง`;
+  }
+
+  function toggleSample(btn){
+    const box = btn.nextElementSibling;
+    box.classList.toggle('show');
+    btn.textContent = box.classList.contains('show') ? 'ซ่อนตัวอย่างคำตอบ' : 'ดูตัวอย่างคำตอบ';
+  }
+</script>
+</body>
+</html>
